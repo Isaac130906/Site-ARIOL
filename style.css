@@ -1,0 +1,318 @@
+/* ====== RÉINITIALISATION ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ====== CORPS ====== */
+body {
+  font-family: 'Jua', sans-serif;
+  background: linear-gradient(to bottom, #ffdb12, #ffdf2b);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== EN-TÊTE ====== */
+.header {
+  width: 100%;
+  height: 125px;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  /* Le header glisse depuis le haut au chargement */
+  animation: headerDown 0.5s ease-out both;
+}
+
+@keyframes headerDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ====== FOOTER ====== */
+.footer {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 30px;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+  margin-top: auto;
+}
+
+.texte-footer {
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ====== LOGO ====== */
+.Logo-Ariol {
+  display: block;
+  width: 180px;
+  /* Légère rotation de bienvenue */
+  animation: logoWiggle 0.8s ease-out 0.3s both;
+}
+
+@keyframes logoWiggle {
+  0%   { transform: rotate(-6deg) scale(0.8); opacity: 0; }
+  50%  { transform: rotate(4deg) scale(1.05); opacity: 1; }
+  75%  { transform: rotate(-2deg) scale(1); }
+  100% { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+/* ====== NAVIGATION ====== */
+.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 18px;
+  padding-bottom: 4px;
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s, border-color 0.3s, transform 0.2s;
+  display: inline-block;
+}
+
+.nav a:hover {
+  color: #e0ca51;
+  border-bottom-color: #e0ca51;
+  /* Petit saut au hover */
+  animation: navBounce 0.35s ease;
+}
+
+@keyframes navBounce {
+  0%   { transform: translateY(0); }
+  40%  { transform: translateY(-6px); }
+  70%  { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+.nav a.active {
+  color: #b8960a;
+  border-bottom: 3px solid #b8960a;
+}
+
+/* ====== HERO (image principale) ====== */
+.hero-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 20px;
+}
+
+.ariol-romono {
+  max-height: 420px;
+  width: auto;
+  display: block;
+  /* Arrive en bondissant depuis le bas */
+  animation: heroJump 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.2s both;
+  /* Flotte doucement en continu */
+  animation: heroJump 0.7s cubic-bezier(0.22, 1.4, 0.36, 1) 0.2s both,
+             float 3s ease-in-out 1s infinite;
+}
+
+@keyframes heroJump {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ====== INTRO (texte de présentation) ====== */
+.intro-section {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  margin: 30px auto;
+  padding: 30px 40px;
+  max-width: 900px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  /* Apparition douce depuis le bas */
+  animation: fadeUp 0.6s ease-out 0.5s both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.texte-Ariol {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+/* ====== SECTION PERSONNAGES ====== */
+.personnages-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.personnages-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  justify-content: center;
+  align-items: center;
+  max-width: 1200px;
+}
+
+/* ====== CARTES PERSONNAGES ====== */
+.personnage {
+  text-align: center;
+  /* Chaque carte apparaît avec un délai décalé (effet cascade) */
+  animation: popIn 0.5s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+  transition: transform 0.3s ease;
+}
+
+.personnage:nth-child(1) { animation-delay: 0.1s; }
+.personnage:nth-child(2) { animation-delay: 0.2s; }
+.personnage:nth-child(3) { animation-delay: 0.3s; }
+.personnage:nth-child(4) { animation-delay: 0.4s; }
+.personnage:nth-child(5) { animation-delay: 0.5s; }
+.personnage:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.personnage:hover {
+  /* Petit saut joyeux au survol */
+  animation: cardJump 0.4s ease;
+}
+
+@keyframes cardJump {
+  0%   { transform: scale(1) translateY(0); }
+  40%  { transform: scale(1.12) translateY(-10px); }
+  70%  { transform: scale(1.05) translateY(3px); }
+  100% { transform: scale(1.1) translateY(0); }
+}
+
+.personnage img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 10px;
+  transition: box-shadow 0.3s;
+}
+
+.personnage:hover img {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.personnage h2 {
+  font-size: 20px;
+  color: #333;
+  margin-top: 5px;
+}
+
+/* ====== PAGE DÉTAIL PERSONNAGE ====== */
+.personnage-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+  color: #333;
+  font-family: 'Jua', sans-serif;
+  animation: fadeUp 0.6s ease-out both;
+}
+
+.personnage-detail img {
+  width: 250px;
+  height: auto;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.personnage-detail h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.personnage-detail p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* ====== SECTION BD ====== */
+.BD-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.BD-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+  justify-content: center;
+  align-items: center;
+  max-width: 1200px;
+}
+
+.BD img {
+  width: 180px;
+  height: 180px;
+  border-radius: 10%;
+  object-fit: cover;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  margin-bottom: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.BD img:hover {
+  transform: scale(1.08) rotate(2deg);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
